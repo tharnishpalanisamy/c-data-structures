@@ -47,19 +47,3 @@ class Queue {
     }
 } ; 
 
-// int main(){ 
-//     Queue queue ; 
-//     queue.push(1) ;
-//     queue.push(2) ;
-//     queue.push(3) ;
-//     queue.push(4) ;
-//     queue.push(5) ; 
-
-//     cout<<queue.popleft();
-//     cout<<queue.popleft();
-//     cout<<queue.pop();
-
-    
-
-//     return 0 ;
-// }
