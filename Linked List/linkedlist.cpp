@@ -15,11 +15,13 @@ class Node{
 class LinkedList{
     Node* head ; 
     Node* tail ; 
+    int length ; 
 
     public :
     LinkedList(){
         this->head = nullptr ; 
         this->tail = nullptr ; 
+        length = 0; 
     }
 
     void append(int value) {
@@ -33,12 +35,48 @@ class LinkedList{
             this->tail->next = newNode ; 
             tail = tail->next ; 
         }
+        length ++ ; 
+    }
+
+    void prepend(int value) {
+        Node* newNode = new Node(value) ; 
+        if(this->head == nullptr) {
+            head = newNode ; 
+            tail = newNode ; 
+        }
+        else{
+            newNode->next = head ; 
+            head = newNode ; 
+        }
+        length ++ ;
+    }
+
+    bool insert(int index , int value ) { 
+        if(this->head == nullptr) {
+            return false ; 
+        }
+        else if(index >= length ) {
+            return false;
+        }
+        Node* newNode = new Node(value) ; 
+        Node* cur = head ;
+        int i = 0 ; 
+        while(i < index) {
+            cur = cur->next ; 
+        }
+        Node* temp = cur->next ; 
+        newNode->next = temp ; 
+        cur->next = newNode ; 
+        length ++ ;  
+        return true;
+
     }
 
     int pop(){
         if(this->head == nullptr) {
             return -1 ; 
         }
+        length -- ; 
         int value = tail->value ;
 
         if (head == tail) {
@@ -56,6 +94,54 @@ class LinkedList{
         tail = cur ; 
         tail->next = nullptr ; 
         return value;
+    }
+
+    int popLeft(){
+        if(this->head == nullptr) {
+            return -1 ; 
+        }
+        length -- ; 
+        int val = head->value ; 
+        Node* temp = head ; 
+        head = head->next ; 
+        delete temp ; 
+        return val ; 
+    }
+
+    int peek(){
+        if(this->head == nullptr) {
+            return -1 ;
+        }
+        return tail->value ; 
+    }
+
+    int peekLeft(){
+        if(this->head == nullptr) {
+            return -1 ;
+        }
+        return head->value ; 
+    } 
+
+    bool isEmpty(){
+        if(this->head == nullptr) {
+            return true ;
+        }
+        return false ; 
+    }
+
+    int get(int index) {
+        if(this->head == nullptr) {
+            return -1 ; 
+        }
+        else if(index >= length ) {
+            return -1;
+        }
+        Node* cur = head ;  
+        int i = 0 ; 
+        while (i <= index ) {
+            cur = cur->next ; 
+        } 
+        return cur->value ; 
     }
 
     Node* reverse(){
@@ -81,8 +167,9 @@ class LinkedList{
     void print(){
         Node* cur = head ; 
         while(cur) {
-            cout<<cur->value ; 
+            cout<<cur->value << " " ; 
             cur = cur->next ; 
         }
     }
 };
+
