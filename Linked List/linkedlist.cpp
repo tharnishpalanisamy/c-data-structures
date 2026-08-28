@@ -164,10 +164,10 @@ class LinkedList{
 
     }
 
-    void print(){
+    void display(){
         Node* cur = head ; 
         while(cur) {
-            cout<<cur->value << " " ; 
+            cout<<cur->value << "-->" ; 
             cur = cur->next ; 
         }
     }
