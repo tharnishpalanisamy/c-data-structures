@@ -1,12 +1,3 @@
-class Node{
-    public:
-    int value ; 
-    Node* right ; 
-    Node* left ; 
-}; 
-
-
-
 #include<iostream>
 #include <queue>
 #include <algorithm>
