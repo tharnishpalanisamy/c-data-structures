@@ -5,7 +5,8 @@ using namespace std;
 void merge(int arr[] , int l , int m , int r) { 
     int i = l ; 
     int j = m + 1 ; 
-    vector<int> res(r - l + 1);
+    int size = r - l + 1 ; 
+    int* res = new int[size];
     int pos = 0 ; 
 
     while ( i <= m && j <= r) {
@@ -30,7 +31,7 @@ void merge(int arr[] , int l , int m , int r) {
         arr[i] = res[i-l] ; 
     }
 
-
+    delete[] res;
 
 }
 
